@@ -1,0 +1,240 @@
+// GREENGROW FIREBASE FIRESTORE DATABASE STRUCTURE
+// ================================================
+
+// COLLECTION: users
+// Stores all user accounts (Admin, Sellers, Customers)
+{
+  userId: "auto-generated-id", // Document ID
+  email: "user@example.com",
+  fullName: "John Doe",
+  phoneNumber: "+1234567890",
+  role: "customer", // "admin", "seller", "customer"
+  profileImage: "url-to-image",
+  address: {
+    street: "123 Main St",
+    city: "Springfield",
+    state: "IL",
+    zipCode: "62701",
+    country: "USA"
+  },
+  createdAt: "2025-01-19T10:00:00Z",
+  updatedAt: "2025-01-19T10:00:00Z",
+  status: "active" // "active", "suspended", "pending"
+}
+
+// COLLECTION: sellerApplications
+// Stores seller application requests from customers
+{
+  applicationId: "auto-generated-id", // Document ID
+  userId: "reference-to-users-collection",
+  businessName: "Green Plants Co",
+  businessDescription: "We sell organic plants",
+  businessAddress: {
+    street: "456 Business Ave",
+    city: "Springfield",
+    state: "IL",
+    zipCode: "62702"
+  },
+  businessPhone: "+1234567891",
+  businessEmail: "business@example.com",
+  documents: ["url-to-permit", "url-to-id"], // Optional verification docs
+  applicationStatus: "pending", // "pending", "approved", "rejected"
+  appliedAt: "2025-01-19T10:00:00Z",
+  reviewedAt: null,
+  reviewedBy: null, // Admin userId who reviewed
+  rejectionReason: "" // If rejected
+}
+
+// COLLECTION: sellers
+// Extended profile for approved sellers
+{
+  sellerId: "same-as-userId", // Document ID (matches user ID)
+  userId: "reference-to-users-collection",
+  businessName: "Green Plants Co",
+  businessDescription: "We sell organic plants",
+  businessLogo: "url-to-logo",
+  rating: 4.5,
+  totalSales: 150,
+  totalProducts: 45,
+  approvedAt: "2025-01-19T10:00:00Z",
+  isActive: true
+}
+
+// COLLECTION: plants
+// Plant products uploaded by sellers
+{
+  plantId: "auto-generated-id", // Document ID
+  sellerId: "reference-to-sellers-collection",
+  name: "Monstera Deliciosa",
+  scientificName: "Monstera deliciosa",
+  description: "Beautiful indoor plant with fenestrated leaves",
+  category: "Indoor Plants", // "Indoor Plants", "Outdoor Plants", "Succulents", etc.
+  images: [
+    "url-to-image-1",
+    "url-to-image-2",
+    "url-to-image-3"
+  ],
+  price: 29.99,
+  stockQuantity: 50,
+  careTips: {
+    sunlight: "Bright indirect light",
+    watering: "Water when top 2 inches of soil is dry",
+    soilType: "Well-draining potting mix",
+    temperature: "65-85°F (18-29°C)",
+    humidity: "Moderate to high"
+  },
+  size: "Medium (6-8 inches pot)",
+  difficulty: "Easy", // "Easy", "Moderate", "Advanced"
+  tags: ["monstera", "indoor", "tropical", "air-purifying"],
+  status: "active", // "active", "out-of-stock", "discontinued"
+  createdAt: "2025-01-19T10:00:00Z",
+  updatedAt: "2025-01-19T10:00:00Z",
+  viewCount: 0,
+  soldCount: 0
+}
+
+// COLLECTION: carts
+// Shopping cart items for customers
+{
+  cartId: "auto-generated-id", // Document ID
+  userId: "reference-to-users-collection",
+  items: [
+    {
+      plantId: "reference-to-plants-collection",
+      sellerId: "reference-to-sellers-collection",
+      quantity: 2,
+      priceAtAdd: 29.99, // Price when added to cart
+      addedAt: "2025-01-19T10:00:00Z"
+    }
+  ],
+  updatedAt: "2025-01-19T10:00:00Z"
+}
+
+// COLLECTION: orders
+// Customer orders
+{
+  orderId: "auto-generated-id", // Document ID
+  orderNumber: "ORD-2025-001234", // Human-readable order number
+  customerId: "reference-to-users-collection",
+  sellerId: "reference-to-sellers-collection",
+  items: [
+    {
+      plantId: "reference-to-plants-collection",
+      plantName: "Monstera Deliciosa",
+      quantity: 2,
+      price: 29.99,
+      subtotal: 59.98,
+      plantImage: "url-to-image"
+    }
+  ],
+  totalAmount: 59.98,
+  shippingAddress: {
+    fullName: "John Doe",
+    phoneNumber: "+1234567890",
+    street: "123 Main St",
+    city: "Springfield",
+    state: "IL",
+    zipCode: "62701",
+    country: "USA"
+  },
+  paymentMethod: "Cash on Delivery", // "Cash on Delivery", "Credit Card", etc.
+  orderStatus: "pending", // "pending", "confirmed", "shipped", "delivered", "cancelled"
+  statusHistory: [
+    {
+      status: "pending",
+      timestamp: "2025-01-19T10:00:00Z",
+      note: "Order placed"
+    },
+    {
+      status: "confirmed",
+      timestamp: "2025-01-19T11:00:00Z",
+      note: "Order confirmed by seller"
+    }
+  ],
+  createdAt: "2025-01-19T10:00:00Z",
+  updatedAt: "2025-01-19T11:00:00Z",
+  estimatedDelivery: "2025-01-26T10:00:00Z",
+  deliveredAt: null,
+  cancelledAt: null,
+  cancellationReason: ""
+}
+
+// COLLECTION: reviews (Optional - for future enhancement)
+// Customer reviews for plants
+{
+  reviewId: "auto-generated-id", // Document ID
+  plantId: "reference-to-plants-collection",
+  customerId: "reference-to-users-collection",
+  orderId: "reference-to-orders-collection",
+  rating: 5, // 1-5 stars
+  comment: "Beautiful plant, arrived in perfect condition!",
+  images: ["url-to-review-image"],
+  createdAt: "2025-01-19T10:00:00Z",
+  helpful: 10 // Number of users who found this helpful
+}
+
+// COLLECTION: systemLogs
+// Admin monitoring logs
+{
+  logId: "auto-generated-id", // Document ID
+  userId: "reference-to-users-collection",
+  action: "seller_application_approved", // Type of action
+  details: {
+    applicationId: "reference-to-application",
+    description: "Seller application approved for Green Plants Co"
+  },
+  ipAddress: "192.168.1.1",
+  timestamp: "2025-01-19T10:00:00Z",
+  severity: "info" // "info", "warning", "error"
+}
+
+// COLLECTION: notifications
+// User notifications
+{
+  notificationId: "auto-generated-id", // Document ID
+  userId: "reference-to-users-collection",
+  type: "order_status", // "order_status", "seller_approved", "new_message", etc.
+  title: "Order Confirmed",
+  message: "Your order #ORD-2025-001234 has been confirmed",
+  relatedId: "reference-to-related-document", // orderId, applicationId, etc.
+  isRead: false,
+  createdAt: "2025-01-19T10:00:00Z"
+}
+
+// COLLECTION: salesReports
+// Summary data for sellers
+{
+  reportId: "auto-generated-id", // Document ID
+  sellerId: "reference-to-sellers-collection",
+  period: "2025-01", // Year-Month
+  totalOrders: 45,
+  totalRevenue: 1350.50,
+  totalItemsSold: 120,
+  topSellingPlants: [
+    {
+      plantId: "reference",
+      plantName: "Monstera Deliciosa",
+      quantitySold: 30
+    }
+  ],
+  generatedAt: "2025-02-01T00:00:00Z"
+}
+
+// COLLECTION: categories (Optional - for managing plant categories)
+// Plant categories
+{
+  categoryId: "auto-generated-id", // Document ID
+  name: "Indoor Plants",
+  description: "Plants suitable for indoor growing",
+  icon: "url-to-icon",
+  plantCount: 150,
+  isActive: true
+}
+
+// FIRESTORE SECURITY RULES CONSIDERATIONS:
+// ========================================
+// - Customers can only read/write their own cart, orders, and profile
+// - Sellers can only manage their own plants and view their orders
+// - Admin can read all collections and manage seller applications
+// - All users can read active plants
+// - Implement proper authentication checks in security rules
